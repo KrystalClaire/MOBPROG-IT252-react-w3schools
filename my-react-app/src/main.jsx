@@ -1,16 +1,25 @@
 import { createRoot } from 'react-dom/client';
-import styled from 'styled-components';
+import { createGlobalStyle } from 'styled-components';
 
-const MyHeader = styled.h1`
-  padding: 10px 20px;
-  background-color: #007bff;
-  color: white;
+const GlobalStyle = createGlobalStyle`
+  h1 {
+    color: white;
+    background-color: purple;
+    font-family: Arial, sans-serif;
+  }
+
+  .myparagraph {
+    font-family: courier, monospace;
+    color: blue;
+  }
 `;
 
 function App() {
   return (
     <>
-      <MyHeader>Welcome!</MyHeader>
+      <GlobalStyle />
+      <h1>Welcome!</h1>
+      <p className="myparagraph">This paragraph is styled with global styles.</p>
     </>
   );
 }
