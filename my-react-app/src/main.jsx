@@ -1,5 +1,13 @@
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom';
+
+// Style function for active links
+const navLinkStyles = ({ isActive }) => ({
+  color: isActive ? '#007bff' : '#333',
+  textDecoration: isActive ? 'none' : 'underline',
+  fontWeight: isActive ? 'bold' : 'normal',
+  padding: '5px 10px'
+});
 
 function Home() {
   return <h1>Home Page</h1>;
@@ -16,11 +24,11 @@ function Contact() {
 function App() {
   return (
     <BrowserRouter>
-      {/* Navigation */}
-      <nav>
-        <Link to="/">Home</Link> |{" "}
-        <Link to="/about">About</Link> |{" "}
-        <Link to="/contact">Contact</Link>
+      {/* Navigation with NavLink for active styling */}
+      <nav style={{ marginBottom: '20px' }}>
+        <NavLink to="/" style={navLinkStyles}>Home</NavLink> |{" "}
+        <NavLink to="/about" style={navLinkStyles}>About</NavLink> |{" "}
+        <NavLink to="/contact" style={navLinkStyles}>Contact</NavLink>
       </nav>
 
       {/* Routes */}
