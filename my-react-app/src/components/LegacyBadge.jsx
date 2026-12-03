@@ -14,3 +14,5 @@ class LegacyBadge extends Component {
     ); 
   } 
 } 
+
+export default LegacyBadge;

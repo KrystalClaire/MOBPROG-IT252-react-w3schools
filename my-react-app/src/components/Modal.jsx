@@ -1,10 +1,10 @@
 import React from 'react'; 
-import ReactDOM from 'react-dom'; 
+import { createPortal } from 'react-dom';
  
 const Modal = ({ isOpen, onClose, projectTitle }) => { 
   if (!isOpen) return null; // Conditional Rendering 
  
-  return ReactDOM.createPortal( 
+  return createPortal( 
     <div style={{ 
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, 
       backgroundColor: 'rgba(0,0,0,0.7)', display: 'flex', 
@@ -19,3 +19,5 @@ const Modal = ({ isOpen, onClose, projectTitle }) => {
     document.getElementById('modal-root') 
   ); 
 };
+
+export default Modal;

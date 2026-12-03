@@ -1,15 +1,33 @@
-.navbar { 
-  display: flex; 
-  justify-content: space-between; 
-  align-items: center; 
-  padding: 1rem 2rem; 
-  background: #1a1a1a; 
-  color: white; 
-} 
- 
-@media (max-width: 600px) { 
-  .navbar { 
-    flex-direction: column; 
-    gap: 0.5rem; 
-  } 
-}
+import React from 'react';
+import headerStyles from './Header.module.css';
+import { Link } from 'react-router-dom';
+
+const Header = ({ darkMode, onToggleTheme }) => {
+  return (
+    <nav className={headerStyles.navbar}>
+      <h2>Juan Dela Cruz | APC</h2>
+
+      <div>
+        <Link
+          to="/"
+          style={{ color: 'white', marginRight: '15px' }}
+        >
+          Projects
+        </Link>
+
+        <Link
+          to="/contact"
+          style={{ color: 'white', marginRight: '15px' }}
+        >
+          Contact
+        </Link>
+
+        <button onClick={onToggleTheme}>
+          {darkMode ? '☀️ Light' : '🌙 Dark'}
+        </button>
+      </div>
+    </nav>
+  );
+};
+
+export default Header;
