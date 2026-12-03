@@ -30,3 +30,5 @@ const ProjectCard = ({ title, course, techStack, isCompleted, onSelect }) => {
     </div> 
   ); 
 };
+
+export default ProjectCard;

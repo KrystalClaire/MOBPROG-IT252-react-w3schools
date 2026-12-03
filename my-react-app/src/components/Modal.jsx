@@ -19,3 +19,5 @@ const Modal = ({ isOpen, onClose, projectTitle }) => {
     document.getElementById('modal-root') 
   ); 
 };
+
+export default Modal;
