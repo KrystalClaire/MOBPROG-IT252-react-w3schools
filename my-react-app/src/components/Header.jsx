@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 const Header = ({ darkMode, onToggleTheme }) => {
   return (
     <nav className={headerStyles.navbar}>
-      <h2>Juan Dela Cruz | APC</h2>
+      <h2>Krystal Claire Alvarez | APC</h2>
 
       <div>
         <Link
