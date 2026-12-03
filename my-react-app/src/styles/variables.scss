@@ -1,13 +1,10 @@
-// Color Variables
-$primary-color: #3498db;
-$secondary-color: #2ecc71;
-$background-color: #f5f5f5;
-$text-color: #333333;
-
-// Font Variables
-$primary-font: Arial, sans-serif;
-
-// Spacing Variables
-$small-spacing: 8px;
-$medium-spacing: 16px;
-$large-spacing: 24px;
+$apc-blue: #003366; 
+$apc-gold: #f2a900; 
+$mobile-breakpoint: 768px; 
+ 
+.apc-banner { 
+  background-color: $apc-blue; 
+  color: $apc-gold; 
+  padding: 1rem; 
+  text-align: center; 
+} 
