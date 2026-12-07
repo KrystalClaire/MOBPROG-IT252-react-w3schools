@@ -1,51 +1,95 @@
 
-.cursor-trail {
-  pointer-events: none;
-}
+@media (hover: hover) and (pointer: fine) {
+  body,
+  body * {
+    cursor: none !important;
+  }
 
-.trail-dot {
-  position: fixed;
-  top: 0;
-  left: 0;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 99999;
-  opacity: 0;
-  transform: translate(-50%, -50%);
-  transition:
-    left 0.12s ease-out,
-    top 0.12s ease-out,
-    opacity 0.3s ease;
-}
+  .custom-cursor-wrapper {
+    pointer-events: none;
+  }
 
-.trail-dot-1 {
-  width: 10px;
-  height: 10px;
-  background: #a58b72;
-  transition-duration: 0.10s;
-}
+  .custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 28px;
+    height: 28px;
+    border: 1px solid #a58b72;
+    border-radius: 50%;
+    background: rgba(216, 200, 181, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%);
+    z-index: 100001;
+    pointer-events: none;
+    transition:
+      width 0.25s ease,
+      height 0.25s ease,
+      background 0.25s ease,
+      border-color 0.25s ease;
+  }
 
-.trail-dot-2 {
-  width: 16px;
-  height: 16px;
-  background: #d8c8b5;
-  transition-duration: 0.22s;
-}
+  .custom-cursor-center {
+    width: 5px;
+    height: 5px;
+    background: #665344;
+    border-radius: 50%;
+  }
 
-.trail-dot-3 {
-  width: 22px;
-  height: 22px;
-  background: #eadfd2;
-  transition-duration: 0.34s;
+  .custom-cursor--hover {
+    width: 46px;
+    height: 46px;
+    background: rgba(165, 139, 114, 0.12);
+    border-color: #665344;
+  }
+
+  .trail-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 100000;
+    opacity: 0;
+    transition:
+      left 0.12s ease-out,
+      top 0.12s ease-out,
+      opacity 0.3s ease;
+  }
+
+  .trail-dot-1 {
+    width: 7px;
+    height: 7px;
+    background: #a58b72;
+    transition-duration: 0.12s;
+  }
+
+  .trail-dot-2 {
+    width: 11px;
+    height: 11px;
+    background: #d8c8b5;
+    transition-duration: 0.22s;
+  }
+
+  .trail-dot-3 {
+    width: 15px;
+    height: 15px;
+    background: #eadfd2;
+    transition-duration: 0.32s;
+  }
 }
 
 @media (hover: none), (pointer: coarse) {
-  .cursor-trail {
+  .custom-cursor-wrapper {
     display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .custom-cursor,
   .trail-dot {
     transition: none;
   }
