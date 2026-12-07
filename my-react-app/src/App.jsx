@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import heroImage from "./assets/hero.png";
 import Preloader from "./components/Preloader";
 import ContactForm from "./components/ContactForm";
+import CursorTrail from "./components/CursorTrail";
 import "./App.css";
 
 const navigation = [
@@ -117,6 +118,7 @@ function App() {
 
   return (
     <main className="portfolio">
+      <CursorTrail />
 
       <div className="announcement-bar">
         <span>AN ONLINE CORNER OF MY WORLD</span>
@@ -322,7 +324,7 @@ function App() {
 
           <div className="timeline">
             {milestones.map((item) => (
-              <article className="timeline-item" key={item.number}>
+              <article className="timeline-item" key={item.year}>
                 <span className="timeline-number">
                   {item.year}
                 </span>
@@ -518,7 +520,6 @@ function App() {
 
         <span>© 2026 KRYSTAL CLAIRE ALVAREZ</span>
       </footer>
-
     </main>
   );
 }
