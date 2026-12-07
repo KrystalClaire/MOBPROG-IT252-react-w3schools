@@ -1,278 +1,522 @@
 
+import { useCallback, useEffect, useState } from "react";
 import heroImage from "./assets/hero.png";
-import { useState } from "react";
+import Preloader from "./components/Preloader";
+import ContactForm from "./components/ContactForm";
 import "./App.css";
 
+const navigation = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Journey", href: "#journey" },
+  { label: "Interests", href: "#interests" },
+  { label: "Dreams", href: "#goals" },
+  { label: "Guestbook", href: "#guestbook" }
+];
+
+const interests = [
+  {
+    number: "01",
+    title: "Little escapes",
+    description:
+      "Finding comfort in music, stories, quiet moments, and the things that help me recharge.",
+    detail: "MY KIND OF RESET",
+    icon: "♫"
+  },
+  {
+    number: "02",
+    title: "Creating things",
+    description:
+      "Exploring ideas, designing, learning, and turning a little inspiration into something real.",
+    detail: "ALWAYS CURIOUS",
+    icon: "✳"
+  },
+  {
+    number: "03",
+    title: "People & memories",
+    description:
+      "Making memories with the people I love and appreciating the small moments along the way.",
+    detail: "THE GOOD STUFF",
+    icon: "♡"
+  }
+];
+
+const milestones = [
+  {
+    year: "01",
+    title: "A curious beginner",
+    text:
+      "Every new topic is a chance to ask questions, try something unfamiliar, and learn by doing."
+  },
+  {
+    year: "02",
+    title: "Finding my direction",
+    text:
+      "Building confidence through school, projects, collaboration, and the experiences in between."
+  },
+  {
+    year: "03",
+    title: "Still becoming",
+    text:
+      "Taking things one step at a time and working toward a future I can be proud of."
+  }
+];
+
 function App() {
-  const [entered, setEntered] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
 
-  const navigation = [
-    { name: "Home", link: "#home" },
-    { name: "About", link: "#about" },
-    { name: "Journey", link: "#journey" },
-    { name: "Interests", link: "#interests" },
-    { name: "Goals", link: "#goals" },
-    { name: "Contact", link: "#contact" },
-  ];
-
-  const enterWebsite = () => {
-    setEntered(true);
+  const finishLoading = useCallback(() => {
+    setLoaded(true);
     window.scrollTo({ top: 0, behavior: "instant" });
-  };
+  }, []);
 
-  if (!entered) {
-    return (
-      <main className="landing">
-        <header className="landing-header">
-          <a href="#" className="brand-logo">KCA.</a>
-          <span>PERSONAL WEBSITE · 2026</span>
-        </header>
+  useEffect(() => {
+    if (!loaded) return undefined;
 
-        <section className="landing-content">
-          <div className="monogram">
-            <span>KCA</span>
-            <div className="monogram-line"></div>
-            <small>KRYSTAL CLAIRE ALVAREZ</small>
-          </div>
+    const sections = navigation
+      .map((item) => document.querySelector(item.href))
+      .filter(Boolean);
 
-          <p className="eyebrow">A PERSONAL COLLECTION OF STORIES</p>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              b.intersectionRatio - a.intersectionRatio
+          )[0];
 
-          <h1>
-            A little space,
-            <br />
-            <em>just for me.</em>
-          </h1>
-
-          <p className="landing-description">
-            Every little detail tells a story.
-            <br />
-            Welcome to mine.
-          </p>
-
-          <button
-            className="enter-button"
-            onClick={enterWebsite}
-          >
-            ENTER MY WORLD <span>↗</span>
-          </button>
-
-          <p className="landing-note">
-            MADE WITH LOVE, BY KRYSTAL ♡
-          </p>
-        </section>
-
-        <footer className="landing-footer">
-          <span>© 2026 KRYSTAL CLAIRE ALVAREZ</span>
-          <span>ALL RIGHTS RESERVED</span>
-        </footer>
-      </main>
+        if (visible) {
+          setActiveSection(visible.target.id);
+        }
+      },
+      {
+        rootMargin: "-25% 0px -60% 0px",
+        threshold: [0, 0.15, 0.35]
+      }
     );
+
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
+  }, [loaded]);
+
+  useEffect(() => {
+    document.body.classList.toggle("page-loaded", loaded);
+
+    return () => {
+      document.body.classList.remove("page-loaded");
+    };
+  }, [loaded]);
+
+  if (!loaded) {
+    return <Preloader onComplete={finishLoading} />;
   }
 
   return (
     <main className="portfolio">
 
-      {/* NAVIGATION */}
+      <div className="announcement-bar">
+        <span>AN ONLINE CORNER OF MY WORLD</span>
+        <span>
+          MADE WITH CARE, JUST FOR YOU <b>♡</b>
+        </span>
+      </div>
+
       <header className="navbar">
-        <a href="#home" className="brand-logo">KCA.</a>
+        <a href="#home" className="brand-logo">
+          k<span>.</span>
+        </a>
 
         <button
           className="menu-toggle"
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => setMenuOpen((open) => !open)}
           aria-label="Toggle navigation"
           aria-expanded={menuOpen}
         >
-          {menuOpen ? "✕" : "☰"}
+          {menuOpen ? "×" : "☰"}
         </button>
 
-        <nav className={menuOpen ? "nav-links open" : "nav-links"}>
+        <nav
+          className={
+            menuOpen
+              ? "nav-links nav-links--open"
+              : "nav-links"
+          }
+          aria-label="Main navigation"
+        >
           {navigation.map((item) => (
             <a
-              key={item.name}
-              href={item.link}
+              key={item.href}
+              href={item.href}
+              className={
+                activeSection === item.href.slice(1)
+                  ? "active"
+                  : ""
+              }
               onClick={() => setMenuOpen(false)}
             >
-              {item.name}
+              {item.label}
             </a>
           ))}
         </nav>
+
+        <span className="nav-note">
+          A DIGITAL DIARY · 2026
+        </span>
       </header>
 
-      {/* HOME */}
-      <section className="home-section" id="home">
-        <div className="home-text">
-          <p className="eyebrow">WELCOME TO MY LITTLE SPACE</p>
+      <section className="home-section page-section" id="home">
+        <div className="home-copy">
+          <div className="eyebrow">
+            <span className="eyebrow-line"></span>
+            A LITTLE INTRODUCTION
+          </div>
+
+          <p className="home-overline">
+            HELLO THERE, I'M
+          </p>
 
           <h1>
-            Hello, I'm
+            Krystal<span className="title-period">.</span>
             <br />
-            <em>Krystal.</em>
+            <em>Nice to meet you.</em>
           </h1>
 
           <p className="home-description">
             A little world filled with my memories,
-            passions, dreams, and everything
-            that makes me who I am.
+            passions, dreams, and everything that makes
+            me who I am. Come in, take a look around,
+            and stay a little while.
           </p>
 
-          <a href="#about" className="outline-button">
-            GET TO KNOW ME ↓
-          </a>
+          <div className="home-actions">
+            <a href="#about" className="button button--dark">
+              GET TO KNOW ME <span>↗</span>
+            </a>
+
+            <a href="#guestbook" className="text-link">
+              LEAVE A LITTLE NOTE <span>♡</span>
+            </a>
+          </div>
+
+          <div className="home-index">
+            <span>01 — 06</span>
+            <span>SCROLL TO EXPLORE ↓</span>
+          </div>
         </div>
 
-        <div className="home-image">
-          <img
-            src={heroImage}
-            alt="Krystal's personal portfolio cover"
-          />
-          <span className="image-caption">
-            A MOMENT IN MY LITTLE WORLD
+        <div className="home-visual">
+          <div className="photo-frame">
+            <img
+              src={heroImage}
+              alt="A personal visual representing Krystal's little space"
+            />
+
+            <span className="photo-stamp">
+              A MOMENT
+              <br />
+              TO KEEP
+            </span>
+          </div>
+
+          <div className="floating-note floating-note--top">
+            collecting
+            <br />
+            little moments <span>✳</span>
+          </div>
+
+          <div className="floating-note floating-note--bottom">
+            this is my
+            <br />
+            <em>happy place.</em>
+          </div>
+
+          <span className="visual-caption">
+            FIG. 01 &nbsp; A GLIMPSE INTO MY WORLD
           </span>
         </div>
+
+        <span className="hero-side-label">
+          PERSONAL WEBSITE / EST. 2026
+        </span>
       </section>
 
-      {/* ABOUT */}
-      <section className="section about-section" id="about">
-        <div className="section-number">01 / ABOUT ME</div>
-
-        <div className="section-content">
-          <p className="eyebrow">GET TO KNOW ME</p>
-          <h2>A little about <em>myself.</em></h2>
-
-          <p>
-            Hello! My name is Krystal Claire Alvarez.
-            Welcome to my personal website! This is a
-            little corner of the internet where I share
-            my story, experiences, interests, and dreams.
-          </p>
-
-          <p>
-            I believe that every person has a unique
-            story worth sharing. This website is my
-            way of expressing who I am and documenting
-            the little things that make life meaningful.
-          </p>
+      <section
+        className="section about-section page-section"
+        id="about"
+      >
+        <div className="section-aside">
+          <span className="section-number">01</span>
+          <span className="section-label">
+            THE PERSON BEHIND THE PAGE
+          </span>
         </div>
+
+        <div className="section-main">
+          <div className="eyebrow">
+            <span className="eyebrow-line"></span>
+            A LITTLE ABOUT ME
+          </div>
+
+          <h2>
+            More than just
+            <br />
+            a <em>name</em> on a screen.
+          </h2>
+
+          <div className="about-columns">
+            <p>
+              Hello! My name is Krystal Claire Alvarez.
+              Welcome to my personal website, a little
+              corner of the internet where I share my
+              story, experiences, interests, and dreams.
+            </p>
+
+            <p>
+              I believe every person has a unique story
+              worth sharing. This space is my way of
+              expressing who I am and keeping the little
+              things that make life meaningful. I am still
+              learning, growing, and figuring things out,
+              one day at a time.
+            </p>
+          </div>
+
+          <div className="about-signature">
+            with love, <span>Krystal ♡</span>
+          </div>
+        </div>
+
+        <span className="section-watermark">ABOUT</span>
       </section>
 
-      {/* JOURNEY */}
-      <section className="section journey-section" id="journey">
-        <div className="section-number">02 / MY JOURNEY</div>
+      <section
+        className="section journey-section page-section"
+        id="journey"
+      >
+        <div className="section-aside">
+          <span className="section-number">02</span>
+          <span className="section-label">
+            LEARNING AS I GO
+          </span>
+        </div>
 
-        <div className="section-content">
-          <p className="eyebrow">GROWING AND LEARNING</p>
-          <h2>My academic <em>journey.</em></h2>
+        <div className="section-main">
+          <div className="eyebrow">
+            <span className="eyebrow-line"></span>
+            THE CHAPTERS SO FAR
+          </div>
 
-          <div className="journey-card">
-            <span>MY EDUCATION</span>
-            <h3>College Student</h3>
-            <p>
-              Currently pursuing my academic journey
-              and continuously learning new skills
-              and discovering new opportunities.
-            </p>
-            <small>COURSE: [ADD YOUR COURSE]</small>
+          <h2>
+            My little <em>journey.</em>
+          </h2>
+
+          <p className="section-intro">
+            There is no perfect roadmap. Just new
+            experiences, lessons, and little wins
+            worth remembering.
+          </p>
+
+          <div className="timeline">
+            {milestones.map((item) => (
+              <article className="timeline-item" key={item.number}>
+                <span className="timeline-number">
+                  {item.year}
+                </span>
+
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+
+                <span className="timeline-star">✳</span>
+              </article>
+            ))}
+          </div>
+
+          <div className="journey-footnote">
+            EVERY CHAPTER COUNTS, EVEN THE QUIET ONES.
           </div>
         </div>
       </section>
 
-      {/* INTERESTS */}
-      <section className="section interests-section" id="interests">
-        <div className="section-number">03 / MY INTERESTS</div>
+      <section
+        className="section interests-section page-section"
+        id="interests"
+      >
+        <div className="section-aside">
+          <span className="section-number">03</span>
+          <span className="section-label">
+            THINGS THAT FEEL LIKE ME
+          </span>
+        </div>
 
-        <div className="section-content">
-          <p className="eyebrow">THE LITTLE THINGS</p>
-          <h2>Things I <em>love.</em></h2>
+        <div className="section-main">
+          <div className="eyebrow">
+            <span className="eyebrow-line"></span>
+            THE LITTLE THINGS
+          </div>
+
+          <h2>
+            Things I <em>love.</em>
+          </h2>
+
+          <p className="section-intro">
+            A few little pieces of my personality,
+            the things that make ordinary days
+            feel special.
+          </p>
 
           <div className="interest-grid">
-            <article className="interest-card">
-              <span>01</span>
-              <h3>My Hobbies</h3>
-              <p>Things I enjoy doing during my free time.</p>
-            </article>
+            {interests.map((item) => (
+              <article
+                className="interest-card"
+                key={item.number}
+                tabIndex="0"
+              >
+                <div className="interest-card-top">
+                  <span>{item.number} / 03</span>
+                  <span className="interest-icon">
+                    {item.icon}
+                  </span>
+                </div>
 
-            <article className="interest-card">
-              <span>02</span>
-              <h3>My Favorites</h3>
-              <p>The little things that make me happy.</p>
-            </article>
+                <div className="interest-card-copy">
+                  <span className="card-kicker">
+                    {item.detail}
+                  </span>
 
-            <article className="interest-card">
-              <span>03</span>
-              <h3>My Inspirations</h3>
-              <p>People and experiences that inspire me.</p>
-            </article>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+
+                <span className="card-arrow">↗</span>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* GOALS */}
-      <section className="section goals-section" id="goals">
-        <div className="section-number">04 / MY DREAMS</div>
+      <section
+        className="section goals-section page-section"
+        id="goals"
+      >
+        <div className="section-aside">
+          <span className="section-number">04</span>
+          <span className="section-label">
+            A NOTE TO MY FUTURE SELF
+          </span>
+        </div>
 
-        <div className="section-content">
-          <p className="eyebrow">LOOKING FORWARD</p>
-          <h2>Dreams and <em>aspirations.</em></h2>
+        <div className="section-main goals-main">
+          <div className="eyebrow">
+            <span className="eyebrow-line"></span>
+            LOOKING AHEAD
+          </div>
 
-          <p>
-            I want to continue growing, learning,
-            and becoming a better version of myself.
-            Every small step brings me closer to
-            the future I hope to create.
+          <p className="goals-pretitle">
+            A REMINDER TO KEEP GOING
           </p>
 
-          <div className="quote">
-            "Little by little, one travels far."
+          <h2>
+            Still dreaming,
+            <br />
+            <em>still becoming.</em>
+          </h2>
+
+          <p className="goals-copy">
+            I want to keep learning, make my loved ones
+            proud, explore new opportunities, and build
+            a life that feels meaningful to me. I know
+            there will be challenges, but I hope I never
+            lose the curiosity to try again.
+          </p>
+
+          <div className="quote-card">
+            <span>“</span>
+            <p>Little by little, one travels far.</p>
+            <small>— J.R.R. TOLKIEN</small>
+            <i>✳</i>
           </div>
         </div>
       </section>
 
-      {/* CONTACT */}
-      <section className="section contact-section" id="contact">
-        <div className="section-number">05 / GET IN TOUCH</div>
+      <section
+        className="section guestbook-section page-section"
+        id="guestbook"
+      >
+        <div className="section-aside">
+          <span className="section-number">05</span>
+          <span className="section-label">
+            YOU WERE HERE
+          </span>
+        </div>
 
-        <div className="section-content">
-          <p className="eyebrow">LET'S CONNECT</p>
-          <h2>Say <em>hello.</em></h2>
+        <div className="section-main">
+          <div className="eyebrow">
+            <span className="eyebrow-line"></span>
+            BEFORE YOU GO
+          </div>
 
-          <p>
-            Thank you for taking the time to explore
-            my little space. I hope you enjoyed
-            getting to know me!
+          <h2>
+            Leave a little <em>love note.</em>
+          </h2>
+
+          <p className="section-intro">
+            I'd love to know you stopped by. Leave
+            a little message in my guestbook before
+            you go.
           </p>
 
-          <a
-            href="mailto:your-email@example.com"
-            className="outline-button"
-          >
-            SEND ME AN EMAIL ↗
+          <ContactForm />
+        </div>
+      </section>
+
+      <section className="credits-section" id="credits">
+        <div>
+          <span className="eyebrow">
+            A LITTLE NOTE ABOUT THIS SITE
+          </span>
+
+          <h2>
+            Made of memories
+            <br />
+            and a little <em>code.</em>
+          </h2>
+        </div>
+
+        <div className="credits-copy">
+          <p>
+            This personal website was created as a
+            space to introduce myself and share a
+            few things that matter to me.
+          </p>
+
+          <p>
+            Built with React, JavaScript, HTML, and CSS.
+            Typography via Google Fonts. Design and
+            content by Krystal Claire Alvarez.
+          </p>
+
+          <a href="#home" className="text-link">
+            BACK TO THE BEGINNING ↑
           </a>
         </div>
-      </section>
-
-      {/* RESOURCES */}
-      <section className="resources-section" id="resources">
-        <p className="eyebrow">CREDITS & ACKNOWLEDGMENTS</p>
-        <h2>Resources & documentation</h2>
-        <p>
-          Website developed using React, JavaScript,
-          HTML, and CSS. Typography provided by Google Fonts.
-        </p>
-        <p>
-          Design inspiration: Personal portfolio and
-          editorial minimalist website references.
-        </p>
-        <p>
-          AI assistance: ChatGPT by OpenAI.
-        </p>
       </section>
 
       <footer className="portfolio-footer">
-        <a href="#home" className="brand-logo">KCA</a>
-        <p>Made with love by Krystal Claire Alvarez ♡</p>
-        <a href="#resources">Resources & Credits</a>
-        <span>© 2026</span>
+        <a href="#home" className="footer-brand">
+          k<span>.</span>
+        </a>
+
+        <p>
+          THANK YOU FOR VISITING MY LITTLE SPACE <span>♡</span>
+        </p>
+
+        <span>© 2026 KRYSTAL CLAIRE ALVAREZ</span>
       </footer>
 
     </main>
